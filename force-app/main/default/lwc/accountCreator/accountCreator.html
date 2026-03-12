@@ -1,0 +1,48 @@
+<template>
+    <lightning-card title="Create Account">
+        <div class="slds-p-around_medium">
+            <lightning-input name="Name" label="Account Name" value={form.Name} onchange={handleChange} required></lightning-input>
+
+            <div class="slds-grid slds-wrap slds-gutters_small">
+                <div class="slds-col slds-size_1-of-2">
+                    <lightning-input name="Phone" label="Phone" value={form.Phone} onchange={handleChange}></lightning-input>
+                </div>
+                <div class="slds-col slds-size_1-of-2">
+                    <lightning-input name="Website" label="Website" value={form.Website} onchange={handleChange}></lightning-input>
+                </div>
+            </div>
+
+            <div class="slds-grid slds-wrap slds-gutters_small">
+                <div class="slds-col slds-size_1-of-2">
+                    <lightning-combobox name="Industry" label="Industry" value={form.Industry} options={industryOptions} onchange={handleChange}></lightning-combobox>
+                </div>
+                <div class="slds-col slds-size_1-of-2">
+                    <lightning-combobox name="Type" label="Type" value={form.Type} options={typeOptions} onchange={handleChange}></lightning-combobox>
+                </div>
+            </div>
+
+            <lightning-input name="AnnualRevenue" label="Annual Revenue" value={form.AnnualRevenue} onchange={handleChange} type="number"></lightning-input>
+
+            <lightning-textarea name="BillingStreet" label="Billing Street" value={form.BillingStreet} onchange={handleChange}></lightning-textarea>
+
+            <div class="slds-grid slds-wrap slds-gutters_small">
+                <div class="slds-col slds-size_1-of-3">
+                    <lightning-input name="BillingCity" label="Billing City" value={form.BillingCity} onchange={handleChange}></lightning-input>
+                </div>
+                <div class="slds-col slds-size_1-of-3">
+                    <lightning-input name="BillingState" label="Billing State" value={form.BillingState} onchange={handleChange}></lightning-input>
+                </div>
+                <div class="slds-col slds-size_1-of-3">
+                    <lightning-input name="BillingPostalCode" label="Billing Postal Code" value={form.BillingPostalCode} onchange={handleChange}></lightning-input>
+                </div>
+            </div>
+
+            <lightning-input name="BillingCountry" label="Billing Country" value={form.BillingCountry} onchange={handleChange}></lightning-input>
+
+            <div class="slds-m-top_medium">
+                <lightning-button label="Create Account" variant="brand" onclick={handleSubmit} disabled={isSubmitting}></lightning-button>
+                <lightning-button label="Reset" variant="neutral" onclick={resetForm} class="slds-m-left_small"></lightning-button>
+            </div>
+        </div>
+    </lightning-card>
+</template>
